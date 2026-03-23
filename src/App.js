@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import "./App.css";
+
+import Sidebar from "./components/Sidebar";
+import Dashboard from "./pages/Dashboard";
+import AddMedicine from "./pages/AddMedicine";
+import Alerts from "./pages/Alerts";
+import UserPage from "./pages/UserPage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="app">
+        <Sidebar />
+
+        <div className="main">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/add" element={<AddMedicine />} />
+            <Route path="/alerts" element={<Alerts />} />
+            <Route path="/user" element={<UserPage />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
   );
 }
 
